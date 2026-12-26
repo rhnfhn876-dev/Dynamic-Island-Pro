@@ -5,7 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip DynamicIslandPro-source.zip -d project
+      - run: unzip -o DynamicIslandPro-source.zip -d project
+      - name: Fix MediaController import
+        run: |
+          F=project/app/src/main/java/com/dynamicisland/pro/IslandService.kt
+          grep -q '^import android.media.session.MediaController$' $F || sed -i '/^import android.media.session/a import android.media.session.MediaController' $F
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
